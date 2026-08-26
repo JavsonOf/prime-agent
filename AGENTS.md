@@ -260,13 +260,15 @@ If the user instructions conflict with rules set out here, ask for confirmation 
 
 ## Global Superpowers Bridge
 
-<!-- global-superpowers-bridge:v1 -->
+<!-- global-superpowers-bridge:v1.1 -->
 
 All Prime Agent rules above remain authoritative. In addition:
 
 - Read the GitHub task/issue brief before editing; treat it as the source of truth for scope and acceptance criteria.
 - Continue using feature branches as required above; each delegated implementation task should use a fresh coding-agent session.
 - Independent review must be a separate pass/session from implementation.
+- When invoked through `@copilot` on an existing pull request, work only on THAT pull request's head branch. Do not create or publish another branch or separate PR from that session; GitHub restricts the session to one writable branch and branch escape may fail with HTTP 403 in `engine-tools-report_progress`.
+- For PR-comment delegation, the controller creates the isolated branch/PR first and the agent modifies that PR branch directly. A genuinely separate branch/PR requires a new GitHub Agents/MCP task with the intended base branch.
 - When Superpowers skills are available, use the relevant process skill before implementation: brainstorming for new behavior/design, systematic debugging for bugs, TDD for features/fixes, and verification before completion claims.
 - Follow the repository-native commands and explicit command prohibitions above; the global bridge never overrides them.
 - Never expose credentials or secrets in source, issues, PRs, comments, or logs.
@@ -275,4 +277,4 @@ All Prime Agent rules above remain authoritative. In addition:
 - Report changed files, checks run, results, and unresolved risks. Use GitHub artifacts as durable execution state.
 - Convert blocking review findings into explicit fix work and re-review them rather than silently rewriting requirements.
 
-<!-- /global-superpowers-bridge:v1 -->
+<!-- /global-superpowers-bridge:v1.1 -->
