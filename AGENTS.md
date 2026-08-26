@@ -257,3 +257,22 @@ git pull --rebase && git push
 ### User override
 
 If the user instructions conflict with rules set out here, ask for confirmation that they want to override the rules. Only then execute their instructions.
+
+## Global Superpowers Bridge
+
+<!-- global-superpowers-bridge:v1 -->
+
+All Prime Agent rules above remain authoritative. In addition:
+
+- Read the GitHub task/issue brief before editing; treat it as the source of truth for scope and acceptance criteria.
+- Continue using feature branches as required above; each delegated implementation task should use a fresh coding-agent session.
+- Independent review must be a separate pass/session from implementation.
+- When Superpowers skills are available, use the relevant process skill before implementation: brainstorming for new behavior/design, systematic debugging for bugs, TDD for features/fixes, and verification before completion claims.
+- Follow the repository-native commands and explicit command prohibitions above; the global bridge never overrides them.
+- Never expose credentials or secrets in source, issues, PRs, comments, or logs.
+- Do not merge, release, publish, deploy production changes, rotate credentials, change secrets, force-push default branches, or perform destructive operations without the authorization required by the Prime Agent rules and the user.
+- Preserve intentional behavior and avoid unrelated refactors.
+- Report changed files, checks run, results, and unresolved risks. Use GitHub artifacts as durable execution state.
+- Convert blocking review findings into explicit fix work and re-review them rather than silently rewriting requirements.
+
+<!-- /global-superpowers-bridge:v1 -->
