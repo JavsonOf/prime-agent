@@ -260,7 +260,7 @@ If the user instructions conflict with rules set out here, ask for confirmation 
 
 ## Global Superpowers Bridge
 
-<!-- global-superpowers-bridge:v1.1 -->
+<!-- global-superpowers-bridge:v1.2 -->
 
 All Prime Agent rules above remain authoritative. In addition:
 
@@ -277,4 +277,14 @@ All Prime Agent rules above remain authoritative. In addition:
 - Report changed files, checks run, results, and unresolved risks. Use GitHub artifacts as durable execution state.
 - Convert blocking review findings into explicit fix work and re-review them rather than silently rewriting requirements.
 
-<!-- /global-superpowers-bridge:v1.1 -->
+### v1.2 Dual-Engine Contract
+
+- Cloud `@copilot` is the primary engine for all tasks.
+- If Copilot quota, credits, plan, or entitlement prevents cloud execution, or the user explicitly requests `FORCE BYOK`, fall back to the repository-local BYOK runner on this same PR head branch via a temporary `.github/superpowers/byok-task.json` trigger file.
+- BYOK uses the repository Actions `OPENAI_API_KEY` secret through the Copilot SDK. The key must never be exposed, requested, committed, or logged anywhere.
+- The BYOK AI session does not own commit, push, merge, release, deploy, secret-rotation, or Bridge governance/runtime-file operations. The workflow wrapper owns same-branch commit/push and removes the trigger file after execution.
+- All Prime command prohibitions, test restrictions, and git rules remain fully authoritative for BYOK tasks.
+- If the standard reviewer is unavailable, a separate `mode: "review"` BYOK task is strictly read-only and posts its result as a PR comment; it makes no code changes.
+- Merge remains prohibited without the authorization required by Prime rules and the user.
+
+<!-- /global-superpowers-bridge:v1.2 -->
